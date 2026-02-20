@@ -1,0 +1,19 @@
+{
+  "instagram_accounts": [
+    {
+      "username": "your_insta_username_1",
+      "password": "your_insta_password_1"
+    },
+    {
+      "username": "your_insta_username_2",
+      "password": "your_insta_password_2"
+    }
+  ],
+  "r2_config": {
+    "endpoint_url": "https://84cb4cfaf579ba5ceb98714281b47b73.r2.cloudflarestorage.com",
+    "aws_access_key_id": "ffc20421724b90609035f7a44707d539",
+    "aws_secret_access_key": "44ccf2b4dc95c07b6f418f4260fbbc9fcdcb4196e44c9e05ad00b4512c6dd3db",
+    "bucket_name": "inauto"
+  },
+  "uploaded_videos_log": "./uploaded.json"
+}

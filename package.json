@@ -1,0 +1,24 @@
+{
+  "name": "instagram-reel-uploader",
+  "version": "1.0.0",
+  "description": "An advanced Node.js script to upload Instagram Reels from an R2 bucket.",
+  "main": "upload.js",
+  "scripts": {
+    "login": "node login.js",
+    "upload": "node upload.js"
+  },
+  "keywords": [
+    "instagram",
+    "reels",
+    "uploader",
+    "r2",
+    "cloudflare"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.509.0",
+    "instagram-private-api": "^1.46.1",
+    "inquirer": "^8.2.0"
+  }
+}

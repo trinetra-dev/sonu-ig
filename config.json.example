@@ -1,14 +1,9 @@
 {
-  "instagram_accounts": [
-    {
-      "username": "your_insta_username_1",
-      "password": "your_insta_password_1"
-    },
-    {
-      "username": "your_insta_username_2",
-      "password": "your_insta_password_2"
-    }
+  "instagram_usernames": [
+    "your_insta_username_1",
+    "your_insta_username_2"
   ],
+  "instagram_password": "your_single_password_for_all_accounts",
   "r2_config": {
     "endpoint_url": "https://84cb4cfaf579ba5ceb98714281b47b73.r2.cloudflarestorage.com",
     "aws_access_key_id": "ffc20421724b90609035f7a44707d539",

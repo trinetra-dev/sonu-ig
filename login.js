@@ -28,8 +28,7 @@ async function loadSession(username) {
 }
 
 
-async function login(account) {
-  const { username, password } = account;
+async function login(username, password) {
   const ig = new IgApiClient();
 
   console.log(`[${username}] Attempting to log in...`);
@@ -49,7 +48,7 @@ async function login(account) {
       ig.state.phoneId = session.phoneId;
       ig.state.adid = session.adid;
       ig.state.build = session.build;
-      await ig.state.deserializeCookieJar(session.cookies);
+      await ig.state.deserialize(session);
       console.log(`[${username}] Logged in using session.`);
       return; // Already logged in
   }
@@ -59,15 +58,8 @@ async function login(account) {
     const loggedInUser = await ig.account.login(username, password);
     console.log(`[${username}] Logged in successfully as ${loggedInUser.username}.`);
 
-    const sessionData = {
-        cookies: await ig.state.serializeCookieJar(),
-        deviceString: ig.state.deviceString,
-        deviceId: ig.state.deviceId,
-        uuid: ig.state.uuid,
-        phoneId: ig.state.phoneId,
-        adid: ig.state.adid,
-        build: ig.state.build,
-    };
+    const sessionData = await ig.state.serialize();
+    delete sessionData.constants; // remove this as it's not needed
     await saveSession(username, sessionData);
 
   } catch (e) {
@@ -107,15 +99,8 @@ async function login(account) {
       console.error(`[${username}] Login failed!`, e.message);
       // console.log(e.response.body); // For debugging
     }
-    const sessionData = {
-        cookies: await ig.state.serializeCookieJar(),
-        deviceString: ig.state.deviceString,
-        deviceId: ig.state.deviceId,
-        uuid: ig.state.uuid,
-        phoneId: ig.state.phoneId,
-        adid: ig.state.adid,
-        build: ig.state.build,
-    };
+    const sessionData = await ig.state.serialize();
+    delete sessionData.constants;
     await saveSession(username, sessionData);
   }
 }
@@ -125,8 +110,15 @@ async function login(account) {
     await fs.mkdir(sessionsDir, { recursive: true });
     console.log('Sessions directory created/ensured.');
 
-    for (const account of config.instagram_accounts) {
-      await login(account);
+    const { instagram_usernames, instagram_password } = config;
+
+    if (!instagram_usernames || !instagram_password) {
+        console.error('Please define "instagram_usernames" (as an array) and "instagram_password" in your config.json');
+        return;
+    }
+
+    for (const username of instagram_usernames) {
+      await login(username, instagram_password);
     }
 
     console.log('All accounts have been processed.');

@@ -29,22 +29,18 @@ This project contains a set of Node.js scripts to automate uploading videos as R
 3.  **Configure the application**:
     - Rename `config.json.example` to `config.json`.
     - Open `config.json` and fill in the details:
-        - `instagram_accounts`: Add the `username` and `password` for each Instagram account you want to use.
+        - `instagram_usernames`: Add all your account usernames here.
+        - `instagram_password`: Add your single password for all accounts.
         - `r2_config`: The R2 bucket details have been pre-filled from your request. Ensure they are correct.
 
     Your `config.json` should look like this:
     ```json
     {
-      "instagram_accounts": [
-        {
-          "username": "your_insta_username_1",
-          "password": "your_insta_password_1"
-        },
-        {
-          "username": "your_insta_username_2",
-          "password": "your_insta_password_2"
-        }
+      "instagram_usernames": [
+        "your_insta_username_1",
+        "your_insta_username_2"
       ],
+      "instagram_password": "your_single_password_for_all_accounts",
       "r2_config": {
         "endpoint_url": "https://<your_r2_endpoint>",
         "aws_access_key_id": "<your_r2_access_key>",

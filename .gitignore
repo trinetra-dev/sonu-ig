@@ -1,0 +1,24 @@
+# Environment variables
+.env
+
+# Sessions (contains login credentials)
+sessions/
+
+# Temporary files
+temp/
+
+# Dependencies
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
